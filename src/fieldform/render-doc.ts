@@ -1,6 +1,6 @@
 import { html, nothing, type TemplateResult } from 'lit-html'
 import { styleMap } from 'lit-html/directives/style-map.js'
-import { MarkerEngine, parseMarker, type FieldInfo, type Values } from './markers'
+import { MarkerEngine, parseMarker, signRow, type FieldInfo, type Values } from './markers'
 
 type Piece = TemplateResult | string | typeof nothing
 
@@ -141,6 +141,24 @@ export function renderDoc(docText: string, values: Values, fp: boolean, compact 
           ${items}
         </ul>`,
       )
+      return
+    }
+
+    const signs = signRow(lines)
+    if (signs) {
+      const cols = signs.map((info) => {
+        const disp = engine.displayValue(info, values[info.slug] ?? '')
+        const mark = disp
+          ? html`<img src=${disp} alt=${info.label} style=${styleMap({ height: fp ? '52px' : '44px' })} />`
+          : fp
+            ? html`<div style=${styleMap({ height: '36px' })}></div>`
+            : placeholderSpan(info.label)
+        return html`<div style=${styleMap({ flex: '1', textAlign: 'center', fontFamily: "Georgia, 'Times New Roman', serif", fontSize: fp ? '10pt' : '14px' })}>
+          <div style=${styleMap({ minHeight: '40px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', borderBottom: '1px solid #000', paddingBottom: '2px' })}>${mark}</div>
+          <strong>${info.label}</strong>
+        </div>`
+      })
+      els.push(html`<div style=${styleMap({ display: 'flex', gap: '24px', margin: '16px 0', breakInside: 'avoid' })}>${cols}</div>`)
       return
     }
 

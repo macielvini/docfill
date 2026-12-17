@@ -2,7 +2,7 @@ import pdfMake from 'pdfmake/build/pdfmake'
 import vfs from 'pdfmake/build/vfs_fonts'
 import type { Content, TableCell, TCreatedPdf } from 'pdfmake/build/pdfmake'
 import type { TDocumentDefinitions } from 'pdfmake/interfaces'
-import { MarkerEngine, parseMarker, type FieldInfo, type Values } from './markers'
+import { MarkerEngine, parseMarker, signRow, type FieldInfo, type Values } from './markers'
 
 pdfMake.addVirtualFileSystem(vfs)
 
@@ -97,6 +97,27 @@ export function docDefinition(docText: string, values: Values, compact: boolean)
       content.push({
         ul: lines.map((l) => ({ text: inlineRuns(engine, values, l.replace(/^\s*-\s+/, '')), fontSize: compact ? 9.5 : 11.5 })),
         margin: [0, 0, 0, compact ? 10 : 16],
+      })
+      return
+    }
+
+    const signs = signRow(lines)
+    if (signs) {
+      content.push({
+        columns: signs.map((info): Content => {
+          const disp = engine.displayValue(info, values[info.slug] ?? '')
+          return {
+            stack: [
+              disp
+                ? { image: disp, height: compact ? 40 : 48, alignment: 'center' }
+                : { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 200, y2: 0, lineWidth: 1 }], margin: [0, 28, 0, 0] },
+              { text: info.label, bold: true, alignment: 'center', fontSize: compact ? 9 : 10.5, margin: [0, 3, 0, 0] },
+            ],
+          }
+        }),
+        columnGap: 24,
+        margin: [0, 8, 0, compact ? 9 : 14],
+        unbreakable: true,
       })
       return
     }

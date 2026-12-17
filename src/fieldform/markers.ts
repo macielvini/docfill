@@ -129,6 +129,16 @@ export function parseMarker(inner: string): FieldInfo {
   };
 }
 
+/** A block of 2+ lines that are all solo `sign` markers renders side by side; returns their fields, else null. */
+export function signRow(lines: string[]): FieldInfo[] | null {
+  if (lines.length < 2) return null
+  const infos = lines.map((l) => {
+    const m = /^\{\{([^}]+)\}\}$/.exec(l.trim())
+    return m ? parseMarker(m[1]) : null
+  })
+  return infos.every((i) => i && i.type === 'sign') ? (infos as FieldInfo[]) : null
+}
+
 export type OutlineItem =
   | { kind: "heading"; level: number; text: string }
   | { kind: "field"; slug: string };

@@ -76,6 +76,11 @@ export function docDefinition(docText: string, values: Values, compact: boolean)
     if (!trimmed) return
     const lines = block.split('\n').filter((l) => l.trim() !== '')
 
+    if (trimmed === '---') {
+      content.push({ text: '', pageBreak: 'after' })
+      return
+    }
+
     const h = /^(#{1,3})\s+(.*)$/.exec(trimmed)
     if (h && lines.length === 1) {
       const lvl = h[1].length

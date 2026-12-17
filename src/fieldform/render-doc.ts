@@ -121,6 +121,10 @@ export function renderDoc(docText: string, values: Values, fp: boolean, compact 
     const trimmed = block.trim()
     if (!trimmed) return
     const lines = block.split('\n').filter((l) => l.trim() !== '')
+    if (trimmed === '---') {
+      els.push(html`<hr style=${styleMap({ border: 0, borderTop: fp ? '0' : '1px dashed rgba(0,0,0,0.25)', margin: '24px 0', breakAfter: 'page' })} />`)
+      return
+    }
     const h = /^(#{1,3})\s+(.*)$/.exec(trimmed)
     if (h && lines.length === 1) {
       const lvl = h[1].length

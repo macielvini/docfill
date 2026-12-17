@@ -145,7 +145,7 @@ export function docDefinition(docText: string, values: Values, compact: boolean)
       text: inlineRuns(engine, values, lines.join(' ')),
       fontSize: compact ? 9.5 : 11.5,
       lineHeight: compact ? 1.25 : 1.4,
-      margin: [0, 0, 0, compact ? 9 : 14],
+      margin: [0, 0, 0, compact ? 5 : 14],
     })
   })
 

@@ -14,7 +14,7 @@ function hStyle(lvl: number, fp: boolean, compact: boolean) {
 
 function pStyle(fp: boolean, compact: boolean) {
   const c = fp && compact
-  return { fontFamily: "Georgia, 'Times New Roman', serif", fontSize: fp ? (c ? '9.5pt' : '11.5pt') : '15px', lineHeight: c ? '1.4' : '1.78', margin: c ? '0 0 9px' : '0 0 14px', color: fp ? '#111' : '#2c2c28' }
+  return { fontFamily: "Georgia, 'Times New Roman', serif", fontSize: fp ? (c ? '9.5pt' : '11.5pt') : '15px', lineHeight: c ? '1.4' : '1.78', margin: c ? '0 0 5px' : '0 0 14px', color: fp ? '#111' : '#2c2c28' }
 }
 
 function markerNode(engine: MarkerEngine, values: Values, inner: string, fp: boolean): Piece {

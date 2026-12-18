@@ -378,6 +378,7 @@ export function mount(rootEl: HTMLElement) {
     const outline = getOutline(engine.visibleDocText())
     const fillBySlug = new Map(fillFields.map((f) => [f.slug, f]))
     const fillItems: FillItem[] = []
+    const shown = new Set<string>()
     let pendingHeading: { level: number; text: string } | null = null
     for (const o of outline) {
       if (o.kind === 'heading') {
@@ -385,7 +386,8 @@ export function mount(rootEl: HTMLElement) {
         continue
       }
       const f = fillBySlug.get(o.slug)
-      if (!f) continue
+      if (!f || shown.has(o.slug)) continue
+      shown.add(o.slug)
       if (pendingHeading) {
         fillItems.push({ kind: 'heading', ...pendingHeading })
         pendingHeading = null
